@@ -1,24 +1,44 @@
-// Welcome message in browser console
-console.log("Welcome to Bramha Café!");
+// Keep the selected language on all pages
+let currentLanguage = localStorage.getItem("patilLanguage") || "en";
 
-// Feedback form
-const feedbackForm = document.getElementById("feedbackForm");
+function changeLanguage() {
+    currentLanguage = currentLanguage === "en" ? "mr" : "en";
 
-if (feedbackForm) {
+    localStorage.setItem("patilLanguage", currentLanguage);
 
-    feedbackForm.addEventListener("submit", function(event) {
+    applyLanguage();
+}
 
-        event.preventDefault();
-
-        const name = document.getElementById("name").value;
-
-        alert(
-            "Thank you " + name +
-            " for sharing your feedback with Bramha Café!"
-        );
-
-        feedbackForm.reset();
-
+function applyLanguage() {
+    document.querySelectorAll("[data-en]").forEach(function(element) {
+        if (currentLanguage === "mr") {
+            element.textContent = element.getAttribute("data-mr");
+        } else {
+            element.textContent = element.getAttribute("data-en");
+        }
     });
 
+    document.querySelectorAll(".lang-btn").forEach(function(button) {
+        button.textContent = currentLanguage === "en" ? "मराठी" : "English";
+    });
+
+    document.documentElement.lang = currentLanguage;
 }
+
+// Language buttons
+document.querySelectorAll(".lang-btn").forEach(function(button) {
+    button.addEventListener("click", changeLanguage);
+});
+
+// Mobile navigation
+const menuButton = document.querySelector(".menu-btn");
+const navigation = document.querySelector("nav");
+
+if (menuButton && navigation) {
+    menuButton.addEventListener("click", function() {
+        navigation.classList.toggle("show");
+    });
+}
+
+// Apply saved language when any page opens
+applyLanguage();

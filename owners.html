@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Family | Patil Dairy</title>
+
+    <link href="logo.png.jpeg" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #263b30;
+            background: #fff;
+        }
+
+        :root {
+            --green: #173e30;
+            --gold: #c99d50;
+            --cream: #f8f5ed;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            background: var(--green);
+            color: white;
+            padding: 9px;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: white;
+            box-shadow: 0 4px 18px #00000010;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: auto;
+            padding: 14px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--green);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #30483b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--gold);
+        }
+
+        .lang-btn {
+            background: var(--green);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 17px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 390px;
+            background: linear-gradient(120deg, #102e24, #285943);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "✦";
+            position: absolute;
+            font-size: 180px;
+            color: #ffffff10;
+            left: 5%;
+            top: 10px;
+        }
+
+        .hero-content {
+            animation: fadeUp 1s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero small {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            color: white;
+            font: 700 clamp(38px, 6vw, 65px) 'Playfair Display', serif;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #dfbd78;
+        }
+
+        .hero p {
+            color: #e3ebe5;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: #173e30;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            transform: translateY(-4px);
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            text-align: center;
+            padding: 75px 8%;
+            background: var(--cream);
+        }
+
+        .section-label {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .intro h2,
+        .factory h2,
+        .owners-heading h2 {
+            font: 700 clamp(28px, 4vw, 42px) 'Playfair Display', serif;
+            color: var(--green);
+            margin: 17px 0;
+        }
+
+        .intro h2 span,
+        .factory h2 span,
+        .owners-heading h2 span {
+            color: var(--gold);
+        }
+
+        .intro p {
+            max-width: 780px;
+            margin: auto;
+            color: #69786f;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        /* OWNERS */
+
+        .owners-section {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .owners-heading {
+            margin-bottom: 50px;
+        }
+
+        .owners-heading p {
+            color: #77847b;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .owner-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .owner-card {
+            background: #fbfaf6;
+            border: 1px solid #eee6d5;
+            border-radius: 15px;
+            padding: 35px 20px;
+            position: relative;
+            overflow: hidden;
+            transition: .4s;
+            animation: fadeUp .9s ease both;
+        }
+
+        .owner-card:nth-child(2) {
+            animation-delay: .2s;
+        }
+
+        .owner-card:nth-child(3) {
+            animation-delay: .4s;
+        }
+
+        .owner-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px #173e3020;
+            border-color: var(--gold);
+        }
+
+        .owner-avatar {
+            width: 115px;
+            height: 115px;
+            margin: auto auto 22px;
+            border-radius: 50%;
+            background: #e9e5d7;
+            border: 4px solid white;
+            box-shadow: 0 5px 18px #00000012;
+            display: grid;
+            place-items: center;
+            font-size: 58px;
+            transition: .4s;
+        }
+
+        .owner-card:hover .owner-avatar {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .owner-role {
+            background: #e9dfc9;
+            color: var(--green);
+            padding: 6px 17px;
+            border-radius: 25px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .owner-card h3 {
+            color: var(--green);
+            font: 700 21px 'Playfair Display', serif;
+            margin: 20px 0 12px;
+        }
+
+        .owner-card p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #718078;
+        }
+
+        .gold-line {
+            width: 45px;
+            height: 2px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        .owner-tag {
+            color: #b18b47;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* FACTORY SECTION */
+
+        .factory {
+            background: var(--cream);
+            padding: 75px 8%;
+        }
+
+        .factory-container {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .factory-image {
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px #173e3020;
+        }
+
+        .factory-image img {
+            width: 100%;
+            height: 370px;
+            display: block;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .factory-image:hover img {
+            transform: scale(1.06);
+        }
+
+        .factory-content p {
+            font-size: 13px;
+            line-height: 2;
+            color: #69786f;
+            margin: 15px 0;
+        }
+
+        .factory-highlight {
+            border-left: 4px solid var(--gold);
+            padding: 12px 18px;
+            background: white;
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* CLOSING */
+
+        .closing {
+            background: var(--green);
+            color: white;
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .closing h2 {
+            font: 700 clamp(25px, 4vw, 38px) 'Playfair Display', serif;
+            line-height: 1.5;
+        }
+
+        .closing h2 span {
+            color: #dfbd78;
+        }
+
+        .closing p {
+            color: #dce6df;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #10291f;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer h3 {
+            color: var(--gold);
+            font: 700 22px 'Playfair Display', serif;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            color: #c8d4cb;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .owner-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .factory-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .owner-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro,
+            .owners-section,
+            .factory {
+                padding: 55px 6%;
+            }
+
+            .factory-image img {
+                height: 260px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+        🥛 Patil Dairy | Laxmipuri, Kolhapur
+    </div>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <div class="navbar">
+
+            <a class="logo" href="index.html">
+                <img src="logo.png.jpeg" alt="Patil Dairy Logo">
+                Patil Dairy
+            </a>
+
+            <nav>
+                <a href="index.html" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a>
+                <a href="products.html" data-en="Products" data-mr="उत्पादने">Products</a>
+                <a href="owners.html" class="active" data-en="Owners" data-mr="मालक">Owners</a>
+                <a href="contact.html" data-en="Contact" data-mr="संपर्क">Contact</a>
+                <a href="address.html" data-en="Address" data-mr="पत्ता">Address</a>
+            </nav>
+
+            <button class="lang-btn" onclick="changeLanguage()">मराठी</button>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <small data-en="THE HEART OF PATIL DAIRY"
+                   data-mr="पाटील डेअरीचे हृदय">
+                THE HEART OF PATIL DAIRY
+            </small>
+
+            <h1 data-en="Meet Our <span>Family</span>"
+                data-mr="आमच्या <span>कुटुंबाला</span> भेटा">
+                Meet Our <span>Family</span>
+            </h1>
+
+            <p data-en="A family built on trust, tradition, hard work and affection."
+               data-mr="विश्वास, परंपरा, मेहनत आणि आपुलकीवर उभे असलेले एक कुटुंब.">
+                A family built on trust, tradition, hard work and affection.
+            </p>
+
+            <a href="#owners" class="hero-btn"
+               data-en="Discover Our Family ↓"
+               data-mr="आमच्या कुटुंबाबद्दल जाणून घ्या ↓">
+                Discover Our Family ↓
+            </a>
+
+        </div>
+    </section>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <span class="section-label"
+              data-en="OUR STORY"
+              data-mr="आमची कहाणी">
+            OUR STORY
+        </span>
+
+        <h2 data-en="More than a business, <span>it's a family tradition.</span>"
+            data-mr="व्यवसायापेक्षा अधिक, <span>ही एक कौटुंबिक परंपरा आहे.</span>">
+            More than a business, <span>it's a family tradition.</span>
+        </h2>
+
+        <p data-en="With over 20 years of experience and more than 10 dairy products, Patil Dairy proudly brings the authentic taste of Kolhapur to your family. Our journey is built on purity, quality, trust and Aapulki."
+           data-mr="२० वर्षांहून अधिक अनुभव आणि १० पेक्षा जास्त दुग्धजन्य पदार्थांसह पाटील डेअरी कोल्हापूरची अस्सल चव तुमच्या कुटुंबापर्यंत पोहोचवत आहे. शुद्धता, गुणवत्ता, विश्वास आणि आपुलकी यावर आमचा प्रवास उभा आहे.">
+            With over 20 years of experience and more than 10 dairy products,
+            Patil Dairy proudly brings the authentic taste of Kolhapur to your
+            family. Our journey is built on purity, quality, trust and Aapulki.
+        </p>
+
+    </section>
+
+    <!-- OWNERS -->
+
+    <section class="owners-section" id="owners">
+
+        <div class="owners-heading">
+
+            <span class="section-label"
+                  data-en="THE PEOPLE BEHIND OUR SUCCESS"
+                  data-mr="आमच्या यशामागील व्यक्ती">
+                THE PEOPLE BEHIND OUR SUCCESS
+            </span>
+
+            <h2 data-en="Meet the <span>Owners</span>"
+                data-mr="आमच्या <span>मालकांना</span> भेटा">
+                Meet the <span>Owners</span>
+            </h2>
+
+            <p data-en="The wonderful family behind every Patil Dairy product."
+               data-mr="पाटील डेअरीच्या प्रत्येक उत्पादनामागील आमचे कुटुंब.">
+                The wonderful family behind every Patil Dairy product.
+            </p>
+
+        </div>
+
+        <div class="owner-grid">
+
+            <div class="owner-card">
+
+                <div class="owner-avatar">👨‍💼</div>
+
+                <span class="owner-role"
+                      data-en="OWNER"
+                      data-mr="मालक">
+                    OWNER
+                </span>
+
+                <h3>Mr. Vilas Aanand Patil</h3>
+
+                <p data-en="Experience, dedication and tradition are the foundation of our dairy."
+                   data-mr="अनुभव, समर्पण आणि परंपरा हा आमच्या डेअरीचा भक्कम आधार आहे.">
+                    Experience, dedication and tradition are the foundation of our dairy.
+                </p>
+
+                <div class="gold-line"></div>
+
+                <span class="owner-tag">✦ Patil Dairy Family</span>
+
+            </div>
+
+            <div class="owner-card">
+
+                <div class="owner-avatar">👩‍💼</div>
+
+                <span class="owner-role"
+                      data-en="OWNER"
+                      data-mr="मालक">
+                    OWNER
+                </span>
+
+                <h3>Mrs. Sujata Vilas Patil</h3>
+
+                <p data-en="A symbol of care, affection and strong family values."
+                   data-mr="काळजी, आपुलकी आणि कौटुंबिक मूल्यांचे प्रतीक.">
+                    A symbol of care, affection and strong family values.
+                </p>
+
+                <div class="gold-line"></div>
+
+                <span class="owner-tag">✦ Patil Dairy Family</span>
+
+            </div>
+
+            <div class="owner-card">
+
+                <div class="owner-avatar">👨‍💻</div>
+
+                <span class="owner-role"
+                      data-en="OWNER"
+                      data-mr="मालक">
+                    OWNER
+                </span>
+
+                <h3>Mr. Viraj Vilas Patil</h3>
+
+                <p data-en="Carrying the family tradition forward with a vision for the future."
+                   data-mr="भविष्यातील दृष्टिकोनासह कौटुंबिक परंपरा पुढे नेणारे.">
+                    Carrying the family tradition forward with a vision for the future.
+                </p>
+
+                <div class="gold-line"></div>
+
+                <span class="owner-tag">✦ Patil Dairy Family</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FACTORY SECTION -->
+
+    <section class="factory">
+
+        <div class="factory-container">
+
+            <div class="factory-image">
+
+                <!-- Add your actual factory photo in this location -->
+                <img src="f1.png"
+                     alt="Patil Dairy production facility">
+
+            </div>
+
+            <div class="factory-content">
+
+                <span class="section-label"
+                      data-en="FROM OUR FACTORY"
+                      data-mr="आमच्या कारखान्यातून">
+                    FROM OUR FACTORY
+                </span>
+
+                <h2 data-en="A touch of <span>village style dairy factory</span>"
+                    data-mr="<span>गावाकडच्या आपुलकीचा</span> स्पर्श">
+                    A touch of <span>Gavakadchi Aapulki</span>
+                </h2>
+
+                <p data-en="Inspired by the warmth of village traditions, Patil Dairy believes in bringing the familiar taste of home to every customer. Our dairy journey is guided by care, attention to quality and a love for authentic Kolhapuri flavours."
+                   data-mr="गावाकडच्या परंपरेतील आपुलकी आणि जिव्हाळ्यापासून प्रेरणा घेऊन पाटील डेअरी प्रत्येक ग्राहकापर्यंत घरच्या चवीचा अनुभव पोहोचवण्याचा प्रयत्न करते. गुणवत्ता, काळजी आणि अस्सल कोल्हापुरी चवीची आवड हा आमच्या डेअरी प्रवासाचा आधार आहे.">
+                    Inspired by the warmth of village traditions, Patil Dairy
+                    believes in bringing the familiar taste of home to every
+                    customer. Our dairy journey is guided by care, attention
+                    to quality and a love for authentic Kolhapuri flavours.
+                </p>
+
+                <div class="factory-highlight"
+                     data-en="20+ Years of Experience | 10+ Dairy Products"
+                     data-mr="२०+ वर्षांचा अनुभव | १०+ दुग्धजन्य पदार्थ">
+                    20+ Years of Experience | 10+ Dairy Products
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CLOSING -->
+
+    <section class="closing">
+
+        <h2 data-en="Tradition in our hearts,<br><span>Aapulki in every product.</span>"
+            data-mr="मनात परंपरा,<br><span>प्रत्येक उत्पादनात आपुलकी.</span>">
+            Tradition in our hearts,
+            <br>
+            <span>Aapulki in every product.</span>
+        </h2>
+
+        <p data-en="Thank you for being a part of the Patil Dairy family!"
+           data-mr="पाटील डेअरी परिवाराचा भाग झाल्याबद्दल धन्यवाद!">
+            Thank you for being a part of the Patil Dairy family!
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>🥛 PATIL DAIRY</h3>
+
+        <p data-en="Authentic Kolhapuri Taste | Purity | Aapulki"
+           data-mr="अस्सल कोल्हापुरी चव | शुद्धता | आपुलकी">
+            Authentic Kolhapuri Taste | Purity | Aapulki
+        </p>
+
+        <p>© 2026 Patil Dairy | Kolhapur</p>
+
+    </footer>
+
+    <!-- LANGUAGE SWITCH -->
+
+    <script>
+
+        let currentLang =
+            localStorage.getItem("patilDairyLang") || "en";
+
+        function changeLanguage() {
+
+            currentLang =
+                currentLang === "en" ? "mr" : "en";
+
+            localStorage.setItem(
+                "patilDairyLang",
+                currentLang
+            );
+
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+
+            document.querySelectorAll("[data-en][data-mr]")
+                .forEach(element => {
+
+                    element.innerHTML =
+                        element.getAttribute("data-" + currentLang);
+
+                });
+
+            document.querySelector(".lang-btn").textContent =
+                currentLang === "en" ? "मराठी" : "English";
+
+            document.documentElement.lang = currentLang;
+        }
+
+        applyLanguage();
+
+    </script>
+
+</body>
+</html>
+
+
